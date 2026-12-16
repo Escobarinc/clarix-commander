@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "build": 2612161232,
+  "build": 2612161741,
   "url": "downloads/Folio-macOS.zip",
-  "notes": "Vrátit akci ⌘Z, fotky přes celou obrazovku, otočení a informace o fotce, hledání v PDF, ZIP, hromadné přejmenování, porovnání složek a automatické aktualizace."
+  "notes": "Složky a soubory jsou teď dohromady, seřazené podle data změny (nejnovější nahoře)."
 }
