@@ -7,8 +7,8 @@
   <meta name="description" content="Clarix Commander. Správa souborů, fotografie a PDF v jedné aplikaci.">
   <title>Clarix Commander – Všechny soubory. Jedno místo.</title>
   <link rel="icon" href="assets/clarix-mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script defer src="script.js?v=3"></script>
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script defer src="script.js?v=4"></script>
 </head>
 <body>
 <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -46,7 +46,7 @@
   <a class="brand" href="#hero" aria-label="Clarix Commander, úvod"><img src="assets/clarix-mark.svg" width="43" height="43" alt=""><span>Clarix Commander</span></a>
   <button class="mobile-menu" type="button" aria-label="Otevřít navigaci" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
   <nav class="site-nav" aria-label="Hlavní navigace">
-   <a href="#features">Funkce</a><a href="#interface">Rozhraní</a><button type="button" class="button button-primary nav-download" data-download>Stáhnout</button>
+   <a href="#features">Funkce</a><a href="#interface">Rozhraní</a><a href="#formats">Formáty</a><button type="button" class="button button-primary nav-download" data-download>Stáhnout</button>
   </nav>
  </div>
 </header>
@@ -61,7 +61,7 @@
    <a class="button button-secondary hero-functions" href="#features"><svg><use href="#i-grid"/></svg>Prohlédnout funkce</a>
   </div>
  </div>
- <div id="interface" class="app-window" aria-label="Interaktivní ukázka aplikace Clarix Commander">
+ <div id="demo" class="app-window" aria-label="Interaktivní ukázka aplikace Clarix Commander">
   <div class="app-titlebar">
    <div class="app-brand"><img class="application-mark" src="assets/clarix-mark.svg" width="22" height="22" alt=""><strong>Clarix Commander</strong></div>
    <div class="app-tabs" role="tablist" aria-label="Zobrazení">
@@ -77,8 +77,8 @@
     <details open><summary>Oblíbené</summary>
      <button data-location="Plocha" type="button"><svg><use href="#i-monitor"/></svg>Plocha</button><button data-location="Stahování" type="button"><svg><use href="#i-download"/></svg>Stahování</button><button data-location="Dokumenty" type="button"><svg><use href="#i-file"/></svg>Dokumenty</button><button data-location="Obrázky" type="button"><svg><use href="#i-image"/></svg>Obrázky</button><button data-location="Videa" type="button"><svg><use href="#i-video"/></svg>Videa</button>
     </details>
-    <details open><summary>Tento počítač</summary>
-     <button data-location="Systém (C:)" type="button"><svg><use href="#i-drive"/></svg>Systém (C:)</button><button class="selected" data-location="Data (D:)" type="button"><svg><use href="#i-drive"/></svg>Data (D:)</button><button data-location="Archiv (E:)" type="button"><svg><use href="#i-drive"/></svg>Archiv (E:)</button>
+    <details open><summary>Místa</summary>
+     <button data-location="Macintosh HD" type="button"><svg><use href="#i-drive"/></svg>Macintosh HD</button><button class="selected" data-location="Data" type="button"><svg><use href="#i-drive"/></svg>Data</button><button data-location="iCloud Drive" type="button"><svg><use href="#i-drive"/></svg>iCloud Drive</button>
     </details>
     <button class="network" data-location="Síť" type="button"><svg><use href="#i-network"/></svg>Síť</button>
    </aside>
@@ -109,16 +109,87 @@
     </section>
    </div>
   </div>
-  <div class="statusbar"><span id="selection-status" role="status">Vybráno: 1 položka (8,4 MB)</span><span>D: Data (D:)　|　Volné místo: 512,6 GB z 1,0 TB</span></div>
+  <div class="statusbar"><span id="selection-status" role="status">Vybráno: 1 položka (8,4 MB)</span><span>Data　|　Volné místo: 512,6 GB z 1,0 TB</span></div>
   <button class="restore-window" type="button" data-action="restore">Otevřít ukázku Clarix Commander</button>
  </div>
 </section>
 </main>
-<footer id="features" aria-label="Funkce Clarix Commander">
+<nav class="highlights" aria-label="Hlavní funkce">
  <div class="feature-inner">
-  <button class="feature" data-feature="files" type="button"><span class="feature-icon"><svg><use href="#i-folder"/></svg></span><strong>Dvoupanelový správce souborů</strong></button>
-  <button class="feature" data-feature="photos" type="button"><span class="feature-icon"><svg><use href="#i-image"/></svg></span><strong>Prohlížeč fotografií</strong></button>
-  <button class="feature" data-feature="pdf" type="button"><span class="feature-icon"><svg><use href="#i-file"/></svg></span><strong>Prohlížeč PDF</strong></button>
+  <a class="feature" href="#interface"><span class="feature-icon"><svg><use href="#i-folder"/></svg></span><strong>Dvoupanelový správce souborů</strong></a>
+  <a class="feature" href="#formats"><span class="feature-icon"><svg><use href="#i-image"/></svg></span><strong>Prohlížeč fotografií</strong></a>
+  <a class="feature" href="#formats"><span class="feature-icon"><svg><use href="#i-file"/></svg></span><strong>Prohlížeč PDF</strong></a>
+ </div>
+</nav>
+
+<section id="features" class="band">
+ <div class="wrap">
+  <h2>Všechno, co od souborů čekáte</h2>
+  <p class="lead">Folio spojuje prohlížeč a správce souborů v jedné nativní aplikaci pro Mac. Bez reklam, bez účtu, nic neposílá na internet.</p>
+  <div class="fgrid"><article class="fcard"><span class="feature-icon"><svg><use href="#i-folder"/></svg></span><h3>Viewer jako Finder</h3><p>Vlevo složky a oblíbená místa, uprostřed seznam souborů, vpravo velký náhled. Zobrazení Seznam, Strom nebo Ikony.</p></article><article class="fcard"><span class="feature-icon"><svg><use href="#i-columns"/></svg></span><h3>Commander se dvěma panely</h3><p>Dva panely vedle sebe pro kopírování a přesouvání mezi složkami. Každý panel má vlastní lištu, zobrazení a řazení.</p></article><article class="fcard"><span class="feature-icon"><svg><use href="#i-plus"/></svg></span><h3>Karty</h3><p>Více sad panelů v kartách jako v Safari. Karty jdou přejmenovat dvojklikem a přeskládat tažením.</p></article><article class="fcard"><span class="feature-icon"><svg><use href="#i-image"/></svg></span><h3>Velké náhledy</h3><p>Fotky v plném rozlišení s přiblížením, PDF po stránkách, video a hudba s přehrávačem a webové stránky naživo.</p></article><article class="fcard"><span class="feature-icon"><svg><use href="#i-zoom-in"/></svg></span><h3>Hledání v souborech</h3><p>Hledá v aktuální složce hned při psaní. Přepínač Podsložky hledá i hlouběji přes Spotlight.</p></article><article class="fcard"><span class="feature-icon"><svg><use href="#i-list"/></svg></span><h3>Filtr podle typu</h3><p>Jedním klikem ukáže jen PDF, fotky, videa, hudbu, dokumenty nebo tabulky. Filtruje i podle přípony (JPEG, MP3…).</p></article><article class="fcard"><span class="feature-icon"><svg><use href="#i-forward"/></svg></span><h3>Řazení od nejnovějšího</h3><p>Po spuštění nahoře nejnovější soubory, pod nimi složky. Řadit jde i podle názvu, data vytvoření, druhu a velikosti.</p></article><article class="fcard"><span class="feature-icon"><svg><use href="#i-drive"/></svg></span><h3>Velikost složek</h3><p>U složek ukazuje, kolik místa doopravdy zabírají, nejen u souborů. Podle velikosti jde i řadit.</p></article><article class="fcard"><span class="feature-icon"><svg><use href="#i-grid"/></svg></span><h3>Značky z Finderu</h3><p>Barevné značky Finderu jsou vlevo v panelu. Klik ukáže všechny označené soubory z celého Macu.</p></article><article class="fcard"><span class="feature-icon"><svg><use href="#i-monitor"/></svg></span><h3>Tmavý režim</h3><p>Vzhled se sám přepíná s Macem, i večer automaticky. Nebo si nastavíte stále světlý či tmavý.</p></article><article class="fcard"><span class="feature-icon"><svg><use href="#i-more"/></svg></span><h3>Nastavení po svém</h3><p>V Nastavení (⌘,) skryjete tlačítka, která nepotřebujete: lišty, karty, filtr, náhled i stavový řádek.</p></article><article class="fcard"><span class="feature-icon"><svg><use href="#i-copy"/></svg></span><h3>Rychlé klávesy</h3><p>F5 kopírovat, F6 přesunout, F7 nová složka, F8 do koše, F2 přejmenovat. Plus ⌘F hledání a ⌘T nová karta.</p></article></div>
+ </div>
+</section>
+
+<section id="interface" class="band band-tint">
+ <div class="wrap">
+  <h2>Dva režimy, jeden přepínač</h2>
+  <p class="lead">Přepínač Viewer / Commander je pořád na stejném místě vpravo nahoře. Přepnete jedním klikem nebo zkratkou ⌥⌘1 a ⌥⌘2.</p>
+  <div class="modes">
+   <article class="mode">
+    <div class="mock mock-viewer" aria-hidden="true"><i class="m-side"></i><i class="m-list"><b></b><b class="on"></b><b></b><b></b><b></b><b></b></i><i class="m-big"><u></u></i></div>
+    <h3>Viewer</h3>
+    <p>Na procházení a prohlížení. Vyberete složku a listujete šipkami, vpravo hned vidíte velký náhled.</p>
+    <ul>
+     <li>Boční panel jako ve Finderu: Poslední, Sdílené, Oblíbené, Místa, Značky</li>
+     <li>Seznam, Strom nebo Ikony s náhledy</li>
+     <li>Filtr podle typu souboru přímo v bočním panelu</li>
+     <li>Okno si pamatuje velikost a rozložení</li>
+    </ul>
+   </article>
+   <article class="mode">
+    <div class="mock mock-cmd" aria-hidden="true"><i class="m-side"></i><i class="m-pane"><b></b><b class="on"></b><b></b><b></b><b></b><b></b></i><i class="m-pane"><b></b><b></b><b></b><b class="on"></b><b></b><b></b></i></div>
+    <h3>Commander</h3>
+    <p>Na správu souborů. Dva panely vedle sebe, nad každým lišta s tlačítky a vlastním zobrazením.</p>
+    <ul>
+     <li>Kopírování, přesun, přejmenování, nová složka a koš</li>
+     <li>Karty se sadami panelů</li>
+     <li>Volitelný náhled souboru vedle panelů</li>
+     <li>Stavový řádek s výběrem a volným místem na disku</li>
+    </ul>
+   </article>
+  </div>
+  <h3 class="sub">Klávesové zkratky</h3>
+  <table class="keys"><tr><td><kbd>⌥⌘1 / ⌥⌘2</kbd></td><td>Viewer / Commander</td></tr><tr><td><kbd>⌘F</kbd></td><td>Hledat ve složce</td></tr><tr><td><kbd>⌘T</kbd></td><td>Nová karta</td></tr><tr><td><kbd>⌥⌘W</kbd></td><td>Zavřít kartu</td></tr><tr><td><kbd>⇧⌘] / ⇧⌘[</kbd></td><td>Další / předchozí karta</td></tr><tr><td><kbd>F2</kbd></td><td>Přejmenovat</td></tr><tr><td><kbd>F5</kbd></td><td>Kopírovat do druhého panelu</td></tr><tr><td><kbd>F6</kbd></td><td>Přesunout do druhého panelu</td></tr><tr><td><kbd>F7 nebo ⇧⌘N</kbd></td><td>Nová složka</td></tr><tr><td><kbd>F8</kbd></td><td>Přesunout do koše</td></tr><tr><td><kbd>⌘,</kbd></td><td>Nastavení</td></tr><tr><td><kbd>Esc</kbd></td><td>Smazat hledání</td></tr></table>
+ </div>
+</section>
+
+<section id="formats" class="band">
+ <div class="wrap">
+  <h2>Otevře skoro cokoliv</h2>
+  <p class="lead">Náhled se ukáže hned po kliknutí, bez otevírání další aplikace. Dvojklikem soubor otevřete v jeho vlastní aplikaci.</p>
+  <ul class="formats"><li><strong>PDF</strong><span>PDF</span></li><li><strong>Fotky</strong><span>JPEG, PNG, HEIC, WebP, GIF, TIFF, RAW</span></li><li><strong>Video</strong><span>MP4, MOV, M4V</span></li><li><strong>Hudba</strong><span>MP3, M4A, WAV, AIFF</span></li><li><strong>Dokumenty</strong><span>Word, Pages, RTF, TXT</span></li><li><strong>Tabulky</strong><span>Excel, Numbers, CSV</span></li><li><strong>Prezentace</strong><span>PowerPoint, Keynote</span></li><li><strong>Web</strong><span>HTML s náhledem i kódem</span></li></ul>
+ </div>
+</section>
+
+<section id="download" class="band band-dark">
+ <div class="wrap dl">
+  <div>
+   <h2>Stáhněte si Folio</h2>
+   <p class="lead">Zdarma pro macOS 14 a novější. Jeden soubor pro Apple Silicon i Intel, 2,3 MB.</p>
+   <button class="button button-primary dl-button" type="button" data-download><svg><use href="#i-download"/></svg>Stáhnout aplikaci</button>
+  </div>
+  <ol class="steps">
+   <li><strong>Přetáhněte do Aplikací</strong>Otevřete stažený ZIP a Folio přetáhněte do složky Aplikace.</li>
+   <li><strong>Poprvé potvrďte</strong>Po prvním spuštění otevřete Nastavení systému → Soukromí a zabezpečení a klikněte na Přesto otevřít.</li>
+   <li><strong>Hotovo</strong>Dál se Folio otevírá normálně. Terminál není potřeba.</li>
+  </ol>
+ </div>
+</section>
+
+<footer class="site-footer">
+ <div class="wrap foot">
+  <span class="brand-small"><img src="assets/clarix-mark.svg" width="24" height="24" alt="">Clarix Commander · Folio pro macOS</span>
+  <nav aria-label="Patička"><a href="#features">Funkce</a><a href="#interface">Rozhraní</a><a href="#formats">Formáty</a><a href="#download">Stažení</a></nav>
  </div>
 </footer>
 <dialog id="modal"><div class="modal-header"><h2 id="modal-title"></h2><button class="icon-btn close-modal" type="button" aria-label="Zavřít"><svg><use href="#i-close"/></svg></button></div><div id="modal-content"></div></dialog>

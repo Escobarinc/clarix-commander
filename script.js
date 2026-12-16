@@ -5,7 +5,7 @@
   const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icon = name => '<svg aria-hidden="true"><use href="#i-'+name+'"></use></svg>';
   const make = (id,name,type,size,date,target) => ({id,name,type,size,date,target});
-  const M='D: › Projekty › Marketing', P='D: › Projekty › Podklady', D='D: › Projekty', ROOT='D:';
+  const M='Data › Projekty › Marketing', P='Data › Projekty › Podklady', D='Data › Projekty', ROOT='Data';
   const seed = {
     [M]: [
       make('m1','Kampaně','folder',0,'2025-01-20T10:24',M+' › Kampaně'),
@@ -33,7 +33,7 @@
     [P+' › Ikony']: [make('k4','Clarix-logo.png','photo',512,'2025-01-18T12:59')],
     [P+' › Texty']: [make('k5','Produktové texty.txt','text',12,'2025-01-17T15:40')],
     'Plocha':[make('b1','Projekty','folder',0,'2025-01-21T08:00',D)],
-    'Stahování':[], 'Dokumenty':[], 'Obrázky':[], 'Videa':[], 'Systém (C:)':[], 'Archiv (E:)':[], 'Síť':[]
+    'Stahování':[], 'Dokumenty':[], 'Obrázky':[], 'Videa':[], 'Macintosh HD':[], 'iCloud Drive':[], 'Síť':[]
   };
   const cloned = () => JSON.parse(JSON.stringify(seed));
   let tree=cloned();
@@ -44,7 +44,7 @@
   let active=0, photoZoom=100,pdfZoom=100,pdfPage=1,photoName='Alpy.jpg',pdfName='Brožura.pdf',photoSrc='assets/alps.webp',toastTimer;
   const app=$('.app-window'),dialog=$('#modal'),modalContent=$('#modal-content');
   const panelEls=$$('.file-pane');
-  const locationMap={'Data (D:)':ROOT,'Plocha':'Plocha','Stahování':'Stahování','Dokumenty':'Dokumenty','Obrázky':'Obrázky','Videa':'Videa','Systém (C:)':'Systém (C:)','Archiv (E:)':'Archiv (E:)','Síť':'Síť'};
+  const locationMap={'Data':ROOT,'Plocha':'Plocha','Stahování':'Stahování','Dokumenty':'Dokumenty','Obrázky':'Obrázky','Videa':'Videa','Macintosh HD':'Macintosh HD','iCloud Drive':'iCloud Drive','Síť':'Síť'};
   const dateLabel=value=>{let [d,t]=value.split('T');let [y,m,day]=d.split('-');return Number(day)+'. '+Number(m)+'. '+y+' '+t;};
   const sizeLabel=n=>n===0?'—':n>=1000?(n/1000).toLocaleString('cs-CZ',{maximumFractionDigits:1})+' MB':n+' KB';
   const fileIcon=type=>type==='pdf'?'<span class="file-icon pdf">PDF</span>':type==='sheet'?'<span class="file-icon sheet">X</span>':'<span class="file-icon '+type+'">'+icon(type==='folder'?'folder':type==='photo'?'image':'file')+'</span>';
@@ -82,7 +82,7 @@
   function newFolder(n){openModal('Nová složka','<form id="folder-form"><p>Vytvořit v '+escape(panes[n].path)+'</p><label for="folder-name">Název složky</label><input id="folder-name" class="text-input" name="name" required maxlength="45" placeholder="Nová složka" autocomplete="off"><p id="folder-error" role="alert"></p><div class="modal-actions"><button type="button" class="button button-secondary" data-dialog-close>Zrušit</button><button class="button button-primary" type="submit">Vytvořit</button></div></form>');$('#folder-name').focus();$('#folder-form').addEventListener('submit',e=>{e.preventDefault();const name=$('#folder-name').value.trim();const list=tree[panes[n].path];if(!name||name.includes('›')||list.some(x=>x.name.toLowerCase()===name.toLowerCase())){$('#folder-error').textContent='Zadejte jedinečný platný název.';return;}const target=panes[n].path+' › '+name;const x=make('u'+Date.now(),name,'folder',0,new Date().toISOString().slice(0,16),target);list.unshift(x);tree[target]=[];panes[n].selected=x.id;active=n;persist();render();dialog.close();showToast('Složka vytvořena.');});}
   function copy(n){const x=chosen(n);if(!x){showToast('Nejprve vyberte položku.');return;}const to=panes[1-n].path;const list=tree[to];if(list.some(f=>f.name===x.name)){showToast('Položka s tímto názvem již existuje.');return;}let dup={...x,id:'c'+Date.now()};list.push(dup);persist();render();showToast(x.name+' zkopírováno do druhého panelu.');}
   function remove(n){const x=chosen(n);if(!x){showToast('Nejprve vyberte položku.');return;}openModal('Odstranit položku?','<p>Odstranit <strong>'+escape(x.name)+'</strong> z ukázkové složky?</p><p>Skutečné soubory v počítači nebudou ovlivněny.</p><div class="modal-actions"><button type="button" class="button button-secondary" data-dialog-close>Zrušit</button><button type="button" class="button button-primary" id="confirm-delete">Odstranit</button></div>');$('#confirm-delete').onclick=()=>{tree[panes[n].path]=tree[panes[n].path].filter(f=>f.id!==x.id);panes[n].selected=null;persist();render();dialog.close();showToast('Položka odstraněna.');};}
-  function locations(n){let keys=[M,P,D,ROOT,'Plocha','Stahování','Dokumenty','Obrázky','Videa','Systém (C:)','Archiv (E:)','Síť'];openModal('Vyberte umístění','<div class="action-list">'+keys.map((p,i)=>'<button type="button" data-place="'+i+'">'+escape(p)+'</button>').join('')+'</div>');$$('[data-place]',dialog).forEach(b=>b.onclick=()=>{navigate(n,keys[Number(b.dataset.place)]);dialog.close();});}
+  function locations(n){let keys=[M,P,D,ROOT,'Plocha','Stahování','Dokumenty','Obrázky','Videa','Macintosh HD','iCloud Drive','Síť'];openModal('Vyberte umístění','<div class="action-list">'+keys.map((p,i)=>'<button type="button" data-place="'+i+'">'+escape(p)+'</button>').join('')+'</div>');$$('[data-place]',dialog).forEach(b=>b.onclick=()=>{navigate(n,keys[Number(b.dataset.place)]);dialog.close();});}
   function selectTab(name,scroll=false){app.classList.remove('collapsed','highlight-files','highlight-photos','highlight-pdf');app.classList.add('highlight-'+name);$$('[data-tab]').forEach(b=>{let on=b.dataset.tab===name;b.classList.toggle('active',on);b.setAttribute('aria-selected',on?'true':'false');});if(scroll)app.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
   function action(name,n){
     if(name==='new-folder')newFolder(n);

@@ -178,7 +178,7 @@ dialog .modal-actions .button{padding:8px 15px;font-size:14px}
  .preview-column{grid-column:1/-1;gap:8px;padding:8px;grid-template-rows:auto auto}.preview-toolbar{height:40px;padding:0 6px}.preview-toolbar .icon-btn{width:28px;height:40px}.preview-toolbar strong{font-size:11px}.preview-toolbar .zoom-label{height:40px}
  .image-preview{height:150px;flex:auto}.pdf-preview{height:155px;flex:auto}.pdf-sheet{height:230px}
  .statusbar{height:36px;gap:10px;white-space:nowrap;overflow:hidden}.statusbar span:nth-child(2){margin-right:0;overflow:hidden;text-overflow:ellipsis}
- footer#features{height:auto;min-height:76px;padding:12px}.feature-inner{width:100%;grid-template-columns:1fr;margin:0;gap:7px}.feature{justify-content:flex-start;padding:8px 12px;min-height:50px;font-size:16px}.feature+.feature:before{display:none}
+ nav.highlights{height:auto;min-height:76px;padding:12px}.feature-inner{width:100%;grid-template-columns:1fr;margin:0;gap:7px}.feature{justify-content:flex-start;padding:8px 12px;min-height:50px;font-size:16px}.feature+.feature:before{display:none}
  .app-window.focused{top:50%;left:50%;transform:translate(-50%,-50%);width:96vw;height:93vh;overflow:auto;display:block;margin:0}.app-window.focused .app-body{grid-template-columns:1fr 1fr}.app-window.focused .app-titlebar{height:auto}
 }
 @media(max-width:400px){.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .button{width:100%}.app-tab{font-size:10px}.sidebar button{font-size:10px}.preview-toolbar .icon-btn{width:24px}.app-window .file-list td:nth-child(2){font-size:9px}}
@@ -200,3 +200,50 @@ dialog .download-arrow{flex:none;opacity:.8}
 dialog .install-help{margin-top:16px;font-size:14px;color:#565e71}
 dialog .install-help summary{cursor:pointer;font-weight:700;color:var(--ink)}
 dialog .install-help ol{padding-left:20px;line-height:1.6;margin:10px 0}
+
+/* Sekce pod úvodem */
+nav.highlights{background:linear-gradient(#fbfbff,#fdfdff);padding:10px 0 18px}
+nav.highlights .feature{text-decoration:none}
+.band{padding:88px 0}
+.band-tint{background:linear-gradient(180deg,#f4f6ff,#fbfbff)}
+.wrap{width:min(1160px,calc(100% - 56px));margin:auto}
+.band h2{font-size:44px;line-height:1.08;letter-spacing:-1.8px;margin:0;max-width:760px}
+.band .lead{font-size:19px;line-height:1.55;color:var(--muted);max-width:680px;margin:16px 0 44px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;box-shadow:0 2px 8px #1e21650a;transition:transform .18s,box-shadow .18s}
+.fcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px #3a3b8f1c}
+.fcard h3{font-size:18px;letter-spacing:-.4px;margin:16px 0 6px}
+.fcard p{margin:0;color:var(--muted);font-size:15.5px;line-height:1.55}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.mode{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 26px 26px}
+.mode h3{font-size:24px;letter-spacing:-.7px;margin:20px 0 6px}
+.mode p{color:var(--muted);margin:0 0 12px;font-size:16px;line-height:1.55}
+.mode ul{margin:0;padding-left:20px;line-height:1.75;font-size:15.5px}
+.mock{height:190px;border-radius:12px;background:#f3f5fb;border:1px solid #e3e6f0;display:grid;gap:8px;padding:10px;box-shadow:inset 0 1px 0 #fff}
+.mock i{display:flex;flex-direction:column;gap:6px;border-radius:8px;background:#fff;border:1px solid #e6e8f2;padding:8px;font-style:normal}
+.mock-viewer{grid-template-columns:.7fr 1.3fr 2fr}.mock-cmd{grid-template-columns:.7fr 1.6fr 1.6fr}
+.mock .m-side{background:#eceff7}
+.mock b{height:10px;border-radius:4px;background:#e8ebf4}.mock b.on{background:linear-gradient(90deg,var(--blue),var(--violet))}
+.mock .m-big{padding:12px}.mock .m-big u{flex:1;border-radius:6px;background:url(assets/alps.webp) center/cover}
+.sub{font-size:22px;letter-spacing:-.5px;margin:56px 0 14px}
+.keys{border-collapse:collapse;width:100%;max-width:720px;font-size:15.5px;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.keys td{padding:11px 16px;border-bottom:1px solid #eef0f6}.keys tr:last-child td{border:0}
+.keys td:first-child{width:42%;white-space:nowrap}
+kbd{font:600 14px Inter,Arial,sans-serif;background:#f1f3fa;border:1px solid #dfe3ee;border-bottom-width:2px;border-radius:7px;padding:3px 8px}
+.formats{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.formats li{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:14px;background:#f6f7fd;border:1px solid #e7e9f3}
+.formats strong{font-size:17px}.formats span{color:var(--muted);font-size:15px}
+.band-dark{background:linear-gradient(125deg,#141a4a,#2a1f6e 60%,#3b2a8f);color:#fff}
+.band-dark .lead{color:#c9cdf3}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.dl-button{height:50px;padding:0 28px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:18px 20px 18px 66px;border-radius:14px;background:#ffffff14;border:1px solid #ffffff24;color:#dfe2fb;line-height:1.5;font-size:15.5px}
+.steps li:before{content:counter(s);position:absolute;left:20px;top:18px;width:30px;height:30px;border-radius:50%;background:#fff;color:#2a1f6e;font-weight:700;display:grid;place-items:center}
+.steps strong{display:block;color:#fff;font-size:17px;margin-bottom:2px}
+.site-footer{padding:28px 0;border-top:1px solid #ececf4;background:#fdfdff}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.brand-small{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+.foot nav{display:flex;gap:26px;flex-wrap:wrap}.foot a:hover{color:var(--accent)}
+@media(max-width:860px){.band{padding:64px 0}.band h2{font-size:34px}.modes,.dl{grid-template-columns:minmax(0,1fr)}.dl{gap:32px}}
+@media(max-width:600px){.wrap{width:calc(100% - 32px)}.band h2{font-size:30px}.band .lead{font-size:17px}.mock{height:150px}.keys td:first-child{white-space:normal}.mode{padding:18px}}
